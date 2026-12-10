@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkEdit</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/preview.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. Tab Bar -->
+    <header class="tab-bar" role="tablist" aria-label="Open documents">
+      <div id="tab-strip" class="tab-strip"></div>
+      <button id="btn-new-tab" class="tab-add-btn" type="button" tabindex="-1" title="New Tab (Ctrl+N)" aria-label="New Tab">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M8 3.2v9.6M3.2 8h9.6" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- 2. Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <!-- Open & Recent Files -->
+        <button id="btn-open" class="tool-btn" type="button" title="Open File (Ctrl+O)">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7z" />
+          </svg>
+          <span>Open</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button id="btn-recent" class="tool-btn" type="button" title="Recent Files" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="5.5" />
+              <path d="M8 5v3.2l2.2 1.3" />
+            </svg>
+            <span>Recent</span>
+          </button>
+          <div id="recent-menu" class="dropdown-menu hidden" role="menu"></div>
+        </div>
+
+        <button id="btn-save" class="tool-btn" type="button" title="Save (Ctrl+S)">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2.5h8.2L13.5 4.8v8.7a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" />
+            <path d="M5.5 2.5v3.5h5V2.5M5 14.5v-4.5h6v4.5" />
+          </svg>
+          <span>Save</span>
+        </button>
+      </div>
+
+      <div class="toolbar-center">
+        <!-- Three-way view switcher -->
+        <div class="view-switcher" role="group" aria-label="View mode">
+          <button id="view-edit" class="view-pill" data-view="edit" type="button" title="Edit only (Ctrl+Alt+1)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.5 2.5a1.5 1.5 0 0 1 2.1 2.1L5.2 13l-2.9.8.8-2.9 8.4-8.4z" />
+            </svg>
+            <span>Edit</span>
+          </button>
+          <button id="view-split" class="view-pill active" data-view="split" type="button" title="Split view (Ctrl+Alt+2)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+              <line x1="8" y1="2.5" x2="8" y2="13.5" />
+            </svg>
+            <span>Split</span>
+          </button>
+          <button id="view-preview" class="view-pill" data-view="preview" type="button" title="Preview only (Ctrl+Alt+3)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z" />
+              <circle cx="8" cy="8" r="2" />
+            </svg>
+            <span>Preview</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="btn-format-bar" class="tool-btn active" type="button" title="Toggle Formatting Bar (Ctrl+Shift+F)" aria-pressed="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12L7.2 4h1.6L12 12M5.2 9.5h5.6" />
+          </svg>
+          <span>Format</span>
+        </button>
+
+        <button id="btn-outline" class="tool-btn" type="button" title="Toggle Outline (Ctrl+Shift+O)" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M3 4h10M5 8h8M5 12h6" />
+          </svg>
+          <span>Outline</span>
+        </button>
+
+        <button id="btn-print-pdf" class="tool-btn" type="button" title="Print / Save as PDF (Ctrl+P)">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 6V2.5h7V6M4.5 11.5H3A1.5 1.5 0 0 1 1.5 10V7.5A1.5 1.5 0 0 1 3 6h10a1.5 1.5 0 0 1 1.5 1.5V10a1.5 1.5 0 0 1-1.5 1.5h-1.5" />
+            <rect x="4.5" y="9.5" width="7" height="4" rx="0.5" />
+          </svg>
+          <span>PDF</span>
+        </button>
+
+        <div class="toolbar-sep"></div>
+
+        <button id="btn-copy-html" class="tool-btn" type="button" title="Copy sanitized HTML to clipboard">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" />
+            <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" />
+          </svg>
+          <span id="copy-html-label">Copy HTML</span>
+        </button>
+
+        <button id="btn-download-html" class="tool-btn" type="button" title="Export standalone HTML file">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2.5v7.5M5 7.5L8 10.5l3-3M2.5 12.5h11" />
+          </svg>
+          <span>HTML</span>
+        </button>
+
+        <div class="toolbar-sep"></div>
+
+        <button id="btn-theme" class="tool-btn" type="button" title="Switch Theme (Ctrl+Alt+T)">
+          <span id="theme-icon" class="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2b. Formatting Bar -->
+    <div id="format-bar" class="format-bar" role="toolbar" aria-label="Markdown formatting">
+      <button class="fmt-btn" data-fmt="bold" type="button" tabindex="-1" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button class="fmt-btn" data-fmt="italic" type="button" tabindex="-1" title="Italic (Ctrl+I)"><em>I</em></button>
+      <button class="fmt-btn" data-fmt="code" type="button" tabindex="-1" title="Inline Code (Ctrl+E)"><code>&lt;/&gt;</code></button>
+      <span class="fmt-sep"></span>
+      <button class="fmt-btn" data-fmt="h1" type="button" tabindex="-1" title="Heading 1">H1</button>
+      <button class="fmt-btn" data-fmt="h2" type="button" tabindex="-1" title="Heading 2">H2</button>
+      <button class="fmt-btn" data-fmt="list" type="button" tabindex="-1" title="Bullet List">List</button>
+      <button class="fmt-btn" data-fmt="quote" type="button" tabindex="-1" title="Blockquote">Quote</button>
+      <span class="fmt-sep"></span>
+      <button class="fmt-btn" data-fmt="link" type="button" tabindex="-1" title="Insert Link (Ctrl+K)">Link</button>
+      <button class="fmt-btn" data-fmt="table" type="button" tabindex="-1" title="Insert Table">Table</button>
+      <button class="fmt-btn" data-fmt="hr" type="button" tabindex="-1" title="Horizontal Rule">HR</button>
+    </div>
+
+    <!-- External Change Banner (non-blocking) -->
+    <div id="external-banner" class="external-banner hidden" role="status">
+      <div class="external-banner-text" id="external-banner-text">
+        This file was modified outside MarkEdit.
+      </div>
+      <div class="external-banner-actions">
+        <button id="btn-banner-reload" class="banner-btn banner-btn-primary" type="button">Reload</button>
+        <button id="btn-banner-keep" class="banner-btn" type="button">Keep Mine</button>
+      </div>
+    </div>
+
+    <!-- 3. Workspace -->
+    <main id="workspace" class="workspace view-split">
+      <aside id="outline-pane" class="outline-pane hidden" aria-label="Document outline">
+        <div class="outline-header">
+          <span>Outline</span>
+          <button id="btn-outline-close" class="outline-close-btn" type="button" tabindex="-1" title="Close Outline">&#10005;</button>
+        </div>
+        <nav id="outline-list" class="outline-list"></nav>
+      </aside>
+      <section id="editor-pane" class="editor-pane" aria-label="Markdown editor"></section>
+      <div id="split-divider" class="split-divider" role="separator" aria-orientation="vertical" title="Drag to resize (double-click to reset 50/50)"></div>
+      <section id="preview-pane" class="preview-pane" aria-label="Markdown preview">
+        <article id="preview-content" class="markdown-body"></article>
+      </section>
+    </main>
+
+    <!-- 4. Find & Replace Bar -->
+    <section id="find-bar" class="find-bar hidden" aria-label="Find and Replace">
+      <div class="find-row">
+        <div class="find-input-group">
+          <input id="find-input" class="find-input" type="text" placeholder="Find" autocomplete="off" spellcheck="false" />
+          <div class="find-toggles">
+            <button id="find-case" class="find-toggle" type="button" title="Match Case" aria-pressed="false">Aa</button>
+            <button id="find-word" class="find-toggle" type="button" title="Whole Word" aria-pressed="false">\b</button>
+            <button id="find-regex" class="find-toggle" type="button" title="Regular Expression" aria-pressed="false">.*</button>
+          </div>
+        </div>
+        <span id="find-count" class="find-count">0 of 0</span>
+        <button id="find-prev" class="find-icon-btn" type="button" title="Previous Match (Shift+Enter)" aria-label="Previous Match">&#8593;</button>
+        <button id="find-next" class="find-icon-btn" type="button" title="Next Match (Enter)" aria-label="Next Match">&#8595;</button>
+        <button id="find-toggle-replace" class="find-btn" type="button" title="Toggle Replace">Replace</button>
+        <button id="find-close" class="find-icon-btn" type="button" title="Close (Esc)" aria-label="Close Find">&#10005;</button>
+      </div>
+      <div id="replace-row" class="find-row replace-row hidden">
+        <div class="find-input-group">
+          <input id="replace-input" class="find-input" type="text" placeholder="Replace with" autocomplete="off" spellcheck="false" />
+        </div>
+        <button id="btn-replace-one" class="find-btn" type="button">Replace</button>
+        <button id="btn-replace-all" class="find-btn" type="button">Replace All</button>
+      </div>
+    </section>
+
+    <!-- 5. Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span id="status-filename" class="status-item status-filename">Untitled</span>
+        <span id="status-saved" class="status-item status-saved">New</span>
+        <span id="status-cursor" class="status-item">Ln 1, Col 1</span>
+      </div>
+      <div class="status-right">
+        <span id="status-words" class="status-item">0 words</span>
+        <span id="status-chars" class="status-item">0 chars</span>
+        <span id="status-readtime" class="status-item">0 min read</span>
+        <button id="status-zoom" class="status-item status-btn hidden" type="button" title="Click to reset zoom (Ctrl+0)">100%</button>
+        <span id="status-encoding" class="status-item">UTF-8</span>
+        <button id="status-eol" class="status-item status-btn" type="button" title="Click to toggle line endings (CRLF / LF)">CRLF</button>
+        <span class="status-item status-lang">Markdown</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tab Context Menu -->
+  <div id="tab-context-menu" class="context-menu hidden" role="menu">
+    <button class="context-item" data-action="pin" role="menuitem">Pin Tab</button>
+    <div class="context-sep"></div>
+    <button class="context-item" data-action="close" role="menuitem">Close</button>
+    <button class="context-item" data-action="close-others" role="menuitem">Close Others</button>
+    <button class="context-item" data-action="close-all" role="menuitem">Close All</button>
+    <div class="context-sep"></div>
+    <button class="context-item" data-action="copy-path" role="menuitem">Copy File Path</button>
+    <button class="context-item" data-action="reveal" role="menuitem">Show in Explorer</button>
+  </div>
+
+  <!-- Custom Modal Dialog (replaces browser alert/confirm) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-message" class="modal-message"></p>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-overlay-card">Drop Markdown files to open in tabs</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
